@@ -10,4 +10,6 @@ class StrategyPatternApplicationTests {
 	void contextLoads() {
 	}
 
+    
+
 }

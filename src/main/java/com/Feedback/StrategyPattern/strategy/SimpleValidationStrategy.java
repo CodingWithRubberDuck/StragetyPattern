@@ -8,21 +8,27 @@ public class SimpleValidationStrategy implements RegisterValidationStrategy{
 
     @Override
     public void validate(RegisterUserModel rum) {
-        //Username Validation
+        validateUsername(rum.getUsername());
+        validateEmail(rum.getEmail());
+        validatePassword(rum.getPassword());
+    }
+
+    private void validateUsername(String username){
         final int MIN_USERNAME = 3;
-        String username = rum.getUsername();
         if (username.length()<MIN_USERNAME){
             throw new ValidationException("Den simple validering kræver mindst " + MIN_USERNAME + " tegn i brugernavnet.");
         }
-        //Email Validation
-        String email = rum.getEmail();
+    }
+
+
+    private void validateEmail(String email){
         if (!email.contains("@")){
             throw new ValidationException("Den simple validering kræver '@' i email.");
         }
+    }
 
-        //Password Validation
+    private void validatePassword(String password){
         final int MIN_PASSWORD = 6;
-        String password = rum.getPassword();
         if (password.length()<MIN_PASSWORD){
             throw new ValidationException("Den simple validering kræver mindst " + MIN_PASSWORD + " tegn i kodeordet.");
         }

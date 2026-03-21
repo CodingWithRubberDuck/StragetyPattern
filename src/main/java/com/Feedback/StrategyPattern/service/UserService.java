@@ -5,10 +5,6 @@ import com.Feedback.StrategyPattern.strategy.RegisterValidationStrategy;
 import com.Feedback.StrategyPattern.strategy.ValidationStrategyContainer;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-
-
 @Service
 public class UserService {
     private final ValidationStrategyContainer strategyContainer;

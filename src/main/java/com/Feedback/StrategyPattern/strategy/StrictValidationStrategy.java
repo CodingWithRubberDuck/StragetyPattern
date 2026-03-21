@@ -12,9 +12,13 @@ public class StrictValidationStrategy implements RegisterValidationStrategy{
 
     @Override
     public void validate(RegisterUserModel rum){
-        //Username Validation
+        validateUsername(rum.getUsername());
+        validateEmail(rum.getEmail());
+        validatePassword(rum.getPassword());
+    }
+
+    private void validateUsername(String username){
         final int MIN_USERNAME = 6;
-        String username = rum.getUsername();
         //Pattern Regex checks if there is one or more white spaces.
         // (this should be safer against most kinds of whitespaces rather than just the standard space which can be achieved with contains(" ") )
         if (username.length()<MIN_USERNAME){
@@ -22,13 +26,15 @@ public class StrictValidationStrategy implements RegisterValidationStrategy{
         } else if (Pattern.matches("\\s+", username)) {
             throw new ValidationException("Den strenge validering kan ikke indeholde mellemrum i brugernavnet");
         }
-        //Email Validation
+    }
 
+
+    private void validateEmail(String email){
         // Regex below to check for Local part, '@' symbol, and one or two Tld (.com .au .net)
         // example.more@yahoo.com.au
         final String EMAIL_REGEX = "^[_A-Za-z0-9+]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$";
         // ^                    Start of the line
-        // [_A-Za-z0-9+]+     Contains one or more of any of the characters in the specified intervals (brackets)
+        // [_A-Za-z0-9+]+       Contains one or more of any of the characters in the specified intervals (brackets)
         // (                    Marks the start of a group (group 1)
         // \\.[_A-Za-z0-9-]+    Needs a dot/period followed by one or more of the specified characters in the interval (brackets)
         // )*                   Marks the end of a group (group 1) and marks it as OPTIONAL
@@ -46,27 +52,37 @@ public class StrictValidationStrategy implements RegisterValidationStrategy{
         if (emailPattern == null){
             emailPattern = Pattern.compile(EMAIL_REGEX);
         }
-        String email = rum.getEmail();
         Matcher matcher = emailPattern.matcher(email);
         if (!matcher.matches()){
             throw new ValidationException("Den strenge validering kræver en reel email, f.eks. localpart@domain.com");
         }
+    }
 
-        //Password Validation
+
+    private void validatePassword(String password){
         final int MIN_PASSWORD = 10;
-        String password = rum.getPassword();
         if (password.length()<MIN_PASSWORD){
             throw new ValidationException("Den strenge validering kræver mindst " + MIN_PASSWORD + " tegn i kodeordet.");
+            //Checks for whitespaces
         } else if (Pattern.matches("\\s+", password)) {
             throw new ValidationException("Den strenge validering kan ikke indeholde mellemrum i kodeordet");
-            //If both aren't true, throw an exception
-            //Checks if there is 1 or more letters and if there are 1 or more numbers
-        } else if (!(Pattern.matches("\\d+", password))) {
+            //Checks if there is 1 or more numbers
+        } else if (!(Pattern.matches(".*\\d.*", password))) {
             throw new ValidationException("Den strenge validering kræver tal i kodeordet");
-        } else if (!(Pattern.matches("\\w+", password))) {
+            //and if there are at least 1 letter
+        } else if (!checkStringContainsLetter(password)) {
             throw new ValidationException("Den strenge validering kræver bogstaver i kodeordet");
         }
+    }
 
 
+    // I tried for too long to accomplish this with REGEX, but it genuinely was just not worth it
+    private boolean checkStringContainsLetter(String password){
+        for (int i = 0; i < password.length(); i++){
+            if (Character.isLetter(password.charAt(i))){
+                return true;
+            }
+        }
+        return false;
     }
 }

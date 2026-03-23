@@ -14,9 +14,9 @@ public class UserService {
     }
 
 
-    public void validateRegister(String validationType, String username, String email, String password){
+    public void validateRegister(String validationType, RegisterUserModel user){
         RegisterValidationStrategy strategy = strategyContainer.get(validationType);
-        strategy.validate(new RegisterUserModel(username, email, password));
+        strategy.validate(user);
     }
 
 

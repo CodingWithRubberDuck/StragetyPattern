@@ -1,25 +1,30 @@
 package com.Feedback.StrategyPattern.controller;
 
 import com.Feedback.StrategyPattern.strategy.ValidationException;
-import org.springframework.http.ResponseEntity;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-@RestControllerAdvice
+@ControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(ValidationException.class)
-    public ResponseEntity<String> handleValidation (ValidationException ve) {
-        return ResponseEntity.badRequest().body(ve.getMessage());
+    public String handleValidation(ValidationException ve, Model model){
+        model.addAttribute("errorMessage", ve.getMessage());
+        return "error";
+
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> illegalArgument(IllegalArgumentException iae){
-        return ResponseEntity.badRequest().body(iae.getMessage());
+    public String handleIllegalArgument(IllegalArgumentException iae, Model model){
+        model.addAttribute("errorMessage", iae.getMessage());
+        return "error";
     }
 
-    public ResponseEntity<String> handleGeneric(Exception ex){
-        return ResponseEntity.status(500).body("Der skete en uventet fejl");
+    @ExceptionHandler(Exception.class)
+    public String handleGeneric(Exception ex, Model model){
+        model.addAttribute("errorMessage", "Der skete en uventet fejl");
+        return "error";
     }
 
 

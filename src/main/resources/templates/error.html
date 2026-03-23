@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <title>Fejl</title>
 
@@ -13,6 +13,9 @@
 </div>
 
 <div class="main-text">
+
+    <p th:text="${errorMessage}"></p><br>
+
     <p>
         Klik på knappen herunder for at komme tilbage til registrering: <br>
         <form action="/register" method="get">

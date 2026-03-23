@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:form="http://www.w3.org/1999/html">
+<html lang="en" xmlns:form="http://www.w3.org/1999/html" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <title>Registering</title>
 
@@ -23,18 +23,18 @@
         <p>
             Vælg en type af registrering, indtast den relevante information, og klik på knappen:
 
-            <form action="/submit" method="post">
+            <form th:action="@{/submit}" method="post" th:object="${user}">
                 <select id="validation" name="validation">
                     <option value="SIMPLE">Simpel</option>
                     <option value="STRICT">Streng</option>
                 </select><br><br>
 
                 <label for="username">Indtast brugernavn </label><br>
-                <input type="text" id="username" name="username" placeholder="Spiderman" required><br><br>
+                <input type="text" id="username" th:field="*{username}" placeholder="Spiderman" required><br><br>
                 <label for="email">Indtast email </label><br>
-                <input type="email" id="email" name="email" placeholder="Spiderman@gmail.com" required><br><br>
+                <input type="email" id="email" th:field="*{email}" placeholder="Spiderman@gmail.com" required><br><br>
                 <label for="password">Indtast kodeord </label><br>
-                <input type="password" id="password" name="password" required><br><br>
+                <input type="password" id="password" th:field="*{password}" required><br><br>
                 <button type="submit">Prøv</button>
             </form>
         </p>

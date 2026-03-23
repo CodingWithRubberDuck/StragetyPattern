@@ -21,15 +21,18 @@ public class StrictValidationStrategy implements RegisterValidationStrategy{
         final int MIN_USERNAME = 6;
         //Pattern Regex checks if there is one or more white spaces.
         // (this should be safer against most kinds of whitespaces rather than just the standard space which can be achieved with contains(" ") )
-        if (username.length()<MIN_USERNAME){
+        if (username == null || username.length()<MIN_USERNAME){
             throw new ValidationException("Den strenge validering kræver mindst " + MIN_USERNAME + " tegn i brugernavnet.");
-        } else if (Pattern.matches("\\s+", username)) {
+        } else if (Pattern.matches(".*\\s.*", username)) {
             throw new ValidationException("Den strenge validering kan ikke indeholde mellemrum i brugernavnet");
         }
     }
 
 
     private void validateEmail(String email){
+        if (email == null){
+            throw new ValidationException("Den strenge validering tillader ikke at komme udenom at bruge én email");
+        }
         // Regex below to check for Local part, '@' symbol, and one or two Tld (.com .au .net)
         // example.more@yahoo.com.au
         final String EMAIL_REGEX = "^[_A-Za-z0-9+]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$";
@@ -61,10 +64,10 @@ public class StrictValidationStrategy implements RegisterValidationStrategy{
 
     private void validatePassword(String password){
         final int MIN_PASSWORD = 10;
-        if (password.length()<MIN_PASSWORD){
+        if (password == null || password.length()<MIN_PASSWORD){
             throw new ValidationException("Den strenge validering kræver mindst " + MIN_PASSWORD + " tegn i kodeordet.");
             //Checks for whitespaces
-        } else if (Pattern.matches("\\s+", password)) {
+        } else if (Pattern.matches(".*\\s.*", password)) {
             throw new ValidationException("Den strenge validering kan ikke indeholde mellemrum i kodeordet");
             //Checks if there is 1 or more numbers
         } else if (!(Pattern.matches(".*\\d.*", password))) {

@@ -15,21 +15,23 @@ public class SimpleValidationStrategy implements RegisterValidationStrategy{
 
     private void validateUsername(String username){
         final int MIN_USERNAME = 3;
-        if (username.length()<MIN_USERNAME){
+        if (username == null || username.length() < MIN_USERNAME){
             throw new ValidationException("Den simple validering kræver mindst " + MIN_USERNAME + " tegn i brugernavnet.");
         }
     }
 
 
     private void validateEmail(String email){
-        if (!email.contains("@")){
+        if (email == null){
+            throw new ValidationException("Den simple validering kræver en udfyldt email");
+        } else if (!email.contains("@")){
             throw new ValidationException("Den simple validering kræver '@' i email.");
         }
     }
 
     private void validatePassword(String password){
         final int MIN_PASSWORD = 6;
-        if (password.length()<MIN_PASSWORD){
+        if (password == null || password.length()<MIN_PASSWORD){
             throw new ValidationException("Den simple validering kræver mindst " + MIN_PASSWORD + " tegn i kodeordet.");
         }
     }

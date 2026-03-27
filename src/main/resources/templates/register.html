@@ -24,9 +24,10 @@
             Vælg en type af registrering, indtast den relevante information, og klik på knappen:
 
             <form th:action="@{/submit}" method="post" th:object="${user}">
-                <select id="validation" name="validation">
-                    <option value="SIMPLE">Simpel</option>
-                    <option value="STRICT">Streng</option>
+                <select class="form-control" name="validation-options" id="validation-options">
+                    <option th:each="option : ${validationOptions}"
+                            th:value="${option.value}"
+                            th:text="${option.danishDisplay}"></option>
                 </select><br><br>
 
                 <label for="username">Indtast brugernavn </label><br>

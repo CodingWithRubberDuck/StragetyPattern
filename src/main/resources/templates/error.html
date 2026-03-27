@@ -9,13 +9,16 @@
 
 <div class="header">
     <h1>Ups noget gik galt</h1>
-    <h2></h2>
+    <h2 th:text="${type}"></h2>
+</div>
+
+<div class="error-text">
+    <strong>
+    <p th:text="${errorMessage}"></p>
+    </strong>
 </div>
 
 <div class="main-text">
-
-    <p th:text="${errorMessage}"></p><br>
-
     <p>
         Klik på knappen herunder for at komme tilbage til registrering: <br>
         <form action="/register" method="get">

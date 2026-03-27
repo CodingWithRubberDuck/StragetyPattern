@@ -70,3 +70,13 @@
             margin-right: auto;
             text-align: center;
 		}
+
+		.error-text {
+		    width: 800px;
+        	background-color: #ffffff;
+       	    margin-left: auto;
+       	    margin-right: auto;
+            text-align: center;
+            color: #db0f27;
+		}
+

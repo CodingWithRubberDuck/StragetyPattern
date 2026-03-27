@@ -1,12 +1,13 @@
 package com.Feedback.StrategyPattern.strategy;
 
 import com.Feedback.StrategyPattern.model.RegisterUserModel;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-@Component(ValidationType.STRICT)
+
+@Service(ValidationType.STRICT)
 public class StrictValidationStrategy implements RegisterValidationStrategy{
     private Pattern emailPattern;
 

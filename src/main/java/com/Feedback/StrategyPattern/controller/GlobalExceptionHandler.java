@@ -10,19 +10,21 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ValidationException.class)
     public String handleValidation(ValidationException ve, Model model){
+        model.addAttribute("type", "Valideringsfejl");
         model.addAttribute("errorMessage", ve.getMessage());
         return "error";
-
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
     public String handleIllegalArgument(IllegalArgumentException iae, Model model){
+        model.addAttribute("type", "Ugyldigt Argument");
         model.addAttribute("errorMessage", iae.getMessage());
         return "error";
     }
 
     @ExceptionHandler(Exception.class)
     public String handleGeneric(Exception ex, Model model){
+        model.addAttribute("type", "Ukendt Fejl");
         model.addAttribute("errorMessage", "Der skete en uventet fejl");
         return "error";
     }
